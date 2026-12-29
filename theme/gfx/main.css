@@ -140,19 +140,6 @@ a:focus-visible {
     object-position: center 30%;
 }
 
-.eyebrow {
-    margin: 0 0 0.45rem;
-    color: var(--color-accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.hero .eyebrow {
-    color: #f0c2cd;
-}
-
 .hero h1 {
     margin: 0;
     font-size: clamp(2.6rem, 7vw, 4.8rem);
@@ -224,6 +211,44 @@ a:focus-visible {
 
 .content-section p {
     color: var(--color-muted);
+}
+
+@keyframes content-reveal {
+    from {
+        opacity: 0;
+        translate: 0 1rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes list-card-reveal {
+    from {
+        opacity: 0;
+        translate: 0 3.5rem;
+        scale: 0.94;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
 }
 
 .cv-content {
@@ -471,7 +496,6 @@ a:focus-visible {
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
     scroll-snap-align: start;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .activity-card:hover {
@@ -756,6 +780,7 @@ details[open] > summary .accordion-icon::after {
     border-radius: 0.75rem;
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .project-card img {
@@ -765,6 +790,7 @@ details[open] > summary .accordion-icon::after {
     object-fit: cover;
     padding: 0;
     background: var(--color-soft);
+    transition: transform 0.35s ease;
 }
 
 .card-content {
@@ -1095,5 +1121,95 @@ footer p {
     footer {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-photo,
+    .hero-copy {
+        animation: hero-reveal 700ms ease-out both;
+    }
+
+    .hero-copy {
+        animation-delay: 120ms;
+    }
+
+    .education-card,
+    .experience-card,
+    .project-card,
+    .quality-card,
+    .language-card,
+    .skills-category,
+    .contact-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+        .education-card:hover,
+        .experience-card:hover,
+        .project-card:hover,
+        .quality-card:hover,
+        .language-card:hover,
+        .skills-category:hover,
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(45, 20, 30, 0.12);
+        }
+
+        .project-card:hover > img {
+            transform: scale(1.025);
+        }
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .content-section > *,
+        .project-card,
+        .activity-card,
+        .skills-category,
+        .quality-card,
+        .language-card,
+        .contact-card {
+            animation: content-reveal 700ms ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 28%;
+        }
+
+        .education-list > .education-card,
+        .experience-list > .experience-card {
+            animation: list-card-reveal 850ms ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .activity-card:hover,
+    .social-links a:hover,
+    .education-card:hover,
+    .experience-card:hover,
+    .project-card:hover,
+    .quality-card:hover,
+    .language-card:hover,
+    .skills-category:hover,
+    .contact-card:hover {
+        transform: none;
+    }
+
+    .activity-card:hover .activity-visual img,
+    .project-card:hover > img {
+        transform: none;
     }
 }
