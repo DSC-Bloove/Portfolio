@@ -226,6 +226,82 @@ a:focus-visible {
     color: var(--color-muted);
 }
 
+.cv-content {
+    max-width: 58rem;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    max-width: 58rem;
+    margin: 1.5rem auto 0;
+}
+
+.contact-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.15rem 1rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-card + .contact-card {
+    border-left: 1px solid var(--color-border);
+}
+
+.contact-card:hover {
+    color: var(--color-accent-dark);
+}
+
+.contact-card:hover .contact-label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.contact-card:focus-visible {
+    outline: 3px solid #f1b84b;
+    outline-offset: 3px;
+}
+
+.contact-icon {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--color-accent);
+    font-size: 1.25rem;
+}
+
+.contact-card-copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+}
+
+.contact-label {
+    font-weight: 700;
+}
+
+.contact-detail {
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+}
+
+.contact-arrow {
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
 .section-tinted {
     background: var(--color-soft);
 }
@@ -247,14 +323,16 @@ a:focus-visible {
     margin-bottom: 0;
 }
 
-.education-list {
+.education-list,
+.experience-list {
     display: grid;
     gap: 1.25rem;
     max-width: 72rem;
     margin: 1.5rem auto 0;
 }
 
-.education-card {
+.education-card,
+.experience-card {
     display: grid;
     grid-template-columns: 9rem minmax(0, 1fr);
     align-items: start;
@@ -266,7 +344,8 @@ a:focus-visible {
     box-shadow: var(--shadow-card);
 }
 
-.education-logo {
+.education-logo,
+.experience-logo {
     display: grid;
     min-height: 8rem;
     place-items: center;
@@ -276,7 +355,8 @@ a:focus-visible {
     background: #ffffff;
 }
 
-.education-logo img {
+.education-logo img,
+.experience-logo img {
     display: block;
     width: 100%;
     height: 8rem;
@@ -284,7 +364,23 @@ a:focus-visible {
     object-fit: contain;
 }
 
-.education-content h3 {
+.experience-logo--full {
+    position: relative;
+    height: 8rem;
+    min-height: 0;
+}
+
+.experience-logo--full img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: cover;
+}
+
+.education-content h3,
+.experience-content h3 {
     margin: 0;
     font-size: 1.25rem;
     line-height: 1.35;
@@ -296,14 +392,155 @@ a:focus-visible {
     font-size: 0.95rem;
 }
 
-.education-content p {
+.education-content p,
+.experience-content p {
     margin-top: 0.3rem;
     margin-bottom: 0;
 }
 
-.education-meta {
+.education-meta,
+.experience-meta {
     font-size: 0.93rem;
     font-weight: 600;
+}
+
+.experience-location {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.experience-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.experience-links a {
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+}
+
+.experience-links a:hover {
+    color: var(--color-accent);
+}
+
+.activity-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: 72rem;
+    margin: 1rem auto -0.5rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+}
+
+.activity-scroll-hint i {
+    color: var(--color-accent);
+}
+
+.activity-list {
+    display: grid;
+    grid-auto-columns: calc((100% - 2.5rem) / 3);
+    grid-auto-flow: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    max-width: 72rem;
+    margin: 1.5rem auto 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 0.5rem 0.15rem 1.25rem;
+    scroll-padding-inline: 0.15rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--color-accent) var(--color-soft);
+    scrollbar-width: thin;
+}
+
+.activity-list:focus-visible {
+    outline: 3px solid #f1b84b;
+    outline-offset: 3px;
+}
+
+.activity-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.85rem;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    scroll-snap-align: start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(45, 20, 30, 0.14);
+}
+
+.activity-visual {
+    height: 15rem;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-soft);
+}
+
+.activity-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.activity-card:hover .activity-visual img {
+    transform: scale(1.035);
+}
+
+.activity-visual--eloquence img {
+    object-position: center;
+}
+
+.activity-visual--model img {
+    object-position: center 22%;
+}
+
+.activity-visual--tennis img {
+    object-position: center;
+}
+
+.activity-visual--proxmox img {
+    object-fit: contain;
+    padding: 0.75rem;
+}
+
+.activity-content {
+    padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.activity-tag {
+    display: inline-block;
+    margin: 0 0 0.65rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    background: var(--color-soft);
+    color: var(--color-accent-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.activity-content h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.18rem;
+    line-height: 1.35;
+}
+
+.activity-content > p:last-child {
+    margin: 0;
+    color: var(--color-muted);
 }
 
 .skills-section {
@@ -436,6 +673,19 @@ details[open] > summary .accordion-icon::after {
     font-size: 0.88rem;
 }
 
+.skill-description ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+}
+
+.skill-description li {
+    padding-left: 0.15rem;
+}
+
 .qualities-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -491,12 +741,16 @@ details[open] > summary .accordion-icon::after {
 .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 1.25rem;
     max-width: 72rem;
     margin: 1.5rem auto 0;
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 35rem;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
@@ -507,11 +761,16 @@ details[open] > summary .accordion-icon::after {
 .project-card img {
     display: block;
     width: 100%;
-    height: 12rem;
+    height: 16rem;
     object-fit: cover;
+    padding: 0;
+    background: var(--color-soft);
 }
 
 .card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 1.2rem;
 }
 
@@ -522,6 +781,72 @@ details[open] > summary .accordion-icon::after {
 
 .card-content p {
     margin-bottom: 0;
+}
+
+.project-category {
+    margin: 0 0 0.5rem;
+    color: var(--color-accent-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.project-card .project-category + h3 {
+    margin-bottom: 0.6rem;
+}
+
+.project-details {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.project-details > summary {
+    display: block;
+    width: 100%;
+    padding: 0.35rem 0;
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    text-align: right;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.project-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-details > summary:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.project-details > summary:focus-visible {
+    outline: 3px solid #f1b84b;
+    outline-offset: 3px;
+}
+
+.project-details-content {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.85rem;
+}
+
+.project-details-content h4 {
+    margin: 0.85rem 0 0.25rem;
+    color: var(--color-accent-dark);
+    font-size: 0.98rem;
+}
+
+.project-details-content h4:first-child {
+    margin-top: 0;
+}
+
+.project-details-content p {
+    font-size: 0.94rem;
 }
 
 .button {
@@ -538,9 +863,11 @@ details[open] > summary .accordion-icon::after {
 
 footer {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem clamp(1.25rem, 8vw, 7rem);
+    gap: 1rem 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 1.5rem clamp(1.25rem, 8vw, 7rem);
     background: var(--color-ink);
     color: #fff3f5;
 }
@@ -549,13 +876,23 @@ footer p {
     margin: 0;
 }
 
-footer a {
-    color: #f0c2cd;
-    text-decoration: none;
+.footer-brand {
+    display: grid;
+    gap: 0.25rem;
 }
 
-footer a:hover {
-    text-decoration: underline;
+.footer-name {
+    font-weight: 700;
+}
+
+.footer-role,
+.footer-copyright {
+    color: #e4cbd2;
+    font-size: 0.86rem;
+}
+
+.footer-copyright {
+    text-align: right;
 }
 
 @media (max-width: 900px) {
@@ -628,6 +965,19 @@ footer a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .activity-list {
+        grid-auto-columns: calc((100% - 1.25rem) / 2);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card + .contact-card {
+        border-top: 1px solid var(--color-border);
+        border-left: 0;
+    }
+
     .skills-categories {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -687,22 +1037,45 @@ footer a:hover {
         padding-bottom: 3rem;
     }
 
-    .education-card {
+    .education-card,
+    .experience-card {
         grid-template-columns: 1fr;
         gap: 1rem;
         padding: 1.1rem;
     }
 
-    .education-logo {
+    .education-logo,
+    .experience-logo {
         width: 8rem;
         min-height: 6rem;
     }
 
-    .education-logo img {
+    .education-logo img,
+    .experience-logo img {
         height: 6rem;
     }
 
+    .experience-logo--full {
+        height: 6rem;
+    }
+
+    .experience-logo--full img {
+        height: 100%;
+    }
+
     .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-list {
+        grid-auto-columns: 100%;
+    }
+
+    .activity-scroll-hint {
+        justify-content: flex-start;
+    }
+
+    .contact-grid {
         grid-template-columns: 1fr;
     }
 
